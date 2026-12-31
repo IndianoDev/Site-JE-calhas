@@ -1,383 +1,160 @@
 import React from 'react';
-import BannerSobre from '../components/BannerSobre';
-import Pagina from '@/components/pagina';
-import Head from 'next/head';
-import Rodape from '@/components/Rodape';
-import WhatsAppButton from '@/components/WhatsAppButton';
 import Image from 'next/image';
-import Link from 'next/link';
+import { FaMedal, FaHandshake, FaLightbulb, FaCheckCircle } from 'react-icons/fa';
+import Layout from '@/components/Layout';
+import SEO from '@/components/SEO';
+import PageHero from '@/components/PageHero';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import FaixaContato from '@/components/FaixaContato';
+import { EMPRESA } from '@/data/empresa';
 
-const Sobre = () => {
+const VALORES = [
+  {
+    icon: FaMedal,
+    titulo: 'Qualidade Garantida',
+    descricao:
+      'Utilizamos chapas selecionadas e técnicas comprovadas de dobragem e instalação para entregar máxima durabilidade e vedação.',
+  },
+  {
+    icon: FaHandshake,
+    titulo: 'Compromisso Total',
+    descricao:
+      'Honramos prazos e mantemos comunicação transparente em todas as etapas, da visita técnica à entrega final da obra.',
+  },
+  {
+    icon: FaLightbulb,
+    titulo: 'Soluções Sob Medida',
+    descricao:
+      'Cada telhado tem suas particularidades. Adaptamos cada peça ao projeto para garantir escoamento eficiente e visual limpo.',
+  },
+];
+
+const DIFERENCIAIS = [
+  'Equipe técnica própria e experiente em coberturas e estruturas',
+  'Materiais de alta resistência preparados para o clima do DF',
+  'Garantia e suporte pós-instalação em nossos produtos e serviços',
+  `Atendimento ágil em todo o território de ${EMPRESA.areaAtuacao}`,
+  'Fabricação personalizada de calhas, rufos, coifas e peças especiais',
+];
+
+export default function Sobre() {
   return (
-    <Pagina>
-      <Head>
-        <title>Je Calhas - Sobre Nós</title>
-        <meta name="description" content="Conheça a JE Calhas - especialistas em soluções de calhas e sistemas de drenagem com qualidade e compromisso" />
-        <link 
-          rel="stylesheet" 
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" 
-        />
-      </Head>
+    <Layout>
+      <SEO
+        title="Sobre Nós"
+        description={`Conheça a história e os valores da ${EMPRESA.nome} — especialistas em calhas, rufos e estruturas metálicas em ${EMPRESA.areaAtuacao}.`}
+      />
 
-      {/* Banner Hero */}
-      <div className="full-width-container">
-        <BannerSobre 
-          title="JE Calhas - Protegendo Seu Patrimônio"
-          subtitle="Soluções completas em calhas e sistemas de drenagem"
-        />
-      </div>
+      <PageHero
+        eyebrow="Nossa Empresa"
+        title="Protegendo seu patrimônio com excelência"
+        subtitle={`Há mais de ${EMPRESA.experienciaAnos} anos oferecendo soluções em calhas, rufos, coifas e estruturas metálicas em ${EMPRESA.areaAtuacao}.`}
+      />
 
-      {/* Seção Nossa História */}
-      <div className="content-container">
-        <section className="about-section">
-          <div className="about-content">
-            <div className="about-text">
-              <h2 className="section-title">Nossa História</h2>
-              <p className="highlight-text">
-                A <strong>JE Calhas</strong> nasceu da necessidade de oferecer soluções de qualidade em sistemas de calhas e drenagem, combinando expertise técnica com atendimento personalizado.
+      <Breadcrumbs items={[{ label: 'Sobre Nós' }]} />
+
+      {/* Nossa História */}
+      <section className="bg-white py-16 sm:py-24">
+        <div className="container-site">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-6 space-y-5">
+              <span className="section-eyebrow">Nossa História</span>
+              <h2 className="section-heading">Experiência construída obra após obra</h2>
+              <div className="h-1 w-16 rounded-full bg-gradient-to-r from-brand-teal to-brand-teal-light" />
+
+              <p className="text-base sm:text-lg font-medium leading-relaxed text-brand-navy">
+                A <strong>{EMPRESA.nome}</strong> nasceu da necessidade de oferecer soluções confiáveis em sistemas de calhas, rufos e coberturas metálicas, unindo precisão técnica e atendimento próximo.
               </p>
-              <p>
-                Desde nossa fundação, nos dedicamos a proteger o patrimônio de nossos clientes com produtos duráveis e instalações impecáveis. Nossa equipe é formada por profissionais altamente qualificados, com anos de experiência no mercado, que entendem as particularidades de cada projeto.
+              <p className="text-base leading-relaxed text-slate-600">
+                Desde a nossa fundação, nos dedicamos a proteger residências, comércios e galpões com materiais duráveis e instalações bem executadas. Nossa equipe é formada por profissionais experientes que avaliam os detalhes de cada telhado antes de fabricar e instalar.
               </p>
-              <p>
-                Na JE Calhas, não vendemos apenas calhas - oferecemos <strong>proteção, tranquilidade e satisfação</strong> para nossos clientes. Atuamos em todo o território de brasilia e em torno, levando nossa expertise e compromisso com a excelência para cada obra.
+              <p className="text-base leading-relaxed text-slate-600">
+                Na {EMPRESA.nome}, não entregamos apenas peças metálicas — entregamos{' '}
+                <strong className="text-brand-navy">proteção contra infiltrações, acabamento valorizado e tranquilidade</strong>{' '}
+                para clientes em todo o território de <strong className="text-brand-navy">{EMPRESA.areaAtuacao}</strong>.
               </p>
             </div>
-            <div className="about-image">
-              <Image 
-                src="/img/D485BBC2-80EB-4216-B9B1-7BB6F5B4C78C.png"
-                alt="Equipe Je Calhas" 
-                width={500}
-                height={400}
-                layout="responsive"
-                objectFit="cover"
-                className="responsive-image"
-              />
+
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-elevated">
+                <Image
+                  src="/img/sobre-carro-je-calhas.jpg"
+                  alt="Veículo personalizado da equipe JE Calhas transportando calha sob medida"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Seção Nossos Valores */}
-        <section className="values-section">
-          <h2 className="section-title">Nossos Valores</h2>
-          <div className="values-grid">
-            <div className="value-card">
-              <div className="value-icon">
-                <i className="fas fa-medal"></i>
-              </div>
-              <h3>Qualidade Garantida</h3>
-              <p>Utilizamos materiais premium e técnicas de instalação comprovadas para garantir a máxima durabilidade e eficiência.</p>
-            </div>
-            
-            <div className="value-card">
-              <div className="value-icon">
-                <i className="fas fa-handshake"></i>
-              </div>
-              <h3>Compromisso Total</h3>
-              <p>Honramos prazos e mantemos transparência em todas as etapas do projeto, com a satisfação do cliente como prioridade.</p>
-            </div>
-            
-            <div className="value-card">
-              <div className="value-icon">
-                <i className="fas fa-lightbulb"></i>
-              </div>
-              <h3>Inovação Constante</h3>
-              <p>Adotamos as melhores técnicas e tecnologias do setor para oferecer soluções modernas e eficientes.</p>
-            </div>
+      {/* Nossos Valores */}
+      <section className="bg-brand-surface py-16 sm:py-20">
+        <div className="container-site">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="section-eyebrow">O que nos guia</span>
+            <h2 className="section-heading mt-2">Nossos Valores</h2>
+            <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-brand-teal to-brand-teal-light" />
           </div>
-        </section>
-      </div>
 
-      {/* Seção de Diferenciais */}
-      <div className="full-width-container bg-primary">
-        <div className="content-container">
-          <section className="differentials-section">
-            <h2 className="section-title light-text">Por que escolher a JE Calhas?</h2>
-            <ul className="differentials-list">
-              <li>
-                <i className="fas fa-check-circle" style={{color: 'white'}}></i>
-                <span>Equipe técnica especializada</span>
-              </li>
-              <li>
-                <i className="fas fa-check-circle " style={{color: 'white'}}></i>
-                <span>Materiais de alta resistência e durabilidade</span>
-              </li>
-              <li>
-                <i className="fas fa-check-circle " style={{color: 'white'}}></i>
-                <span>Garantia em todos os produtos e serviços</span>
-              </li>
-              <li>
-                <i className="fas fa-check-circle" style={{color: 'white'}}></i>
-                <span>Atendimento personalizado em todo o território nacional</span>
-              </li>
-              <li>
-                <i className="fas fa-check-circle" style={{color: 'white'}}></i>
-                <span>Soluções customizadas para cada necessidade</span>
-              </li>
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {VALORES.map((valor) => {
+              const Icon = valor.icon;
+              return (
+                <div
+                  key={valor.titulo}
+                  className="rounded-3xl border border-slate-200/70 bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated"
+                >
+                  <div className="inline-flex h-13 w-13 items-center justify-center rounded-2xl bg-brand-teal/10 p-3.5 text-2xl text-brand-teal">
+                    <Icon aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-5 font-display text-xl font-bold text-brand-navy">
+                    {valor.titulo}
+                  </h3>
+                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
+                    {valor.descricao}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Por que escolher */}
+      <section className="bg-brand-navy py-16 sm:py-20 text-white">
+        <div className="container-site">
+          <div className="mx-auto max-w-3xl">
+            <div className="text-center">
+              <span className="inline-block text-xs font-bold uppercase tracking-[0.16em] text-brand-teal-light">
+                Diferenciais
+              </span>
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
+                Por que escolher a {EMPRESA.nome}?
+              </h2>
+            </div>
+
+            <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {DIFERENCIAIS.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm"
+                >
+                  <FaCheckCircle className="mt-1 shrink-0 text-lg text-brand-teal-light" aria-hidden="true" />
+                  <span className="text-sm sm:text-base text-slate-100">{item}</span>
+                </li>
+              ))}
             </ul>
-          </section>
-        </div>
-      </div>
-      <br />
-      <br />
-
-      {/* Seção de Contato - LARGURA TOTAL */}
-      <div className="full-width-container">
-        <div className="contact-banner">
-          <Image 
-            src='/img/call us.jpg' 
-            alt='Ligue para a Je Calhas' 
-            layout="fill"
-            objectFit="cover"
-            priority
-          />
-          <div className="contact-overlay">
-            <div className="contact-content">
-              <h2>Pronto para proteger seu imóvel?</h2>
-              <p>Nossa equipe está pronta para oferecer a melhor solução em calhas e sistemas de drenagem para sua residência ou empresa.</p>
-              <Link href="/contato" passHref legacyBehavior>
-                <a className="cta-button">
-                  Solicite um Orçamento
-                </a>
-              </Link>
-            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <WhatsAppButton />
-
-      {/* Rodapé com largura total */}
-      <div className="full-width-container">
-        <Rodape />
-      </div>
-
-      {/* O CSS permanece o mesmo */}
-      <style jsx>{`
-        /* Estilos globais */
-        .full-width-container {
-          width: 100vw;
-          position: relative;
-          left: 50%;
-          right: 50%;
-          margin-left: -50vw;
-          margin-right: -50vw;
-        }
-        
-        .content-container {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 0 20px;
-        }
-        
-        .bg-primary {
-          background-color: #1D3D52;
-          color: white;
-        }
-        
-        /* Seção Sobre */
-        .about-section {
-          padding: 60px 0;
-        }
-        
-        .about-content {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 40px;
-          align-items: center;
-        }
-        
-        .about-text {
-          flex: 1;
-          min-width: 300px;
-        }
-        
-        .about-image {
-          flex: 1;
-          min-width: 300px;
-          border-radius: 8px;
-          overflow: hidden;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-        
-        .responsive-image {
-          width: 100%;
-          height: auto;
-          display: block;
-        }
-        
-        /* Títulos */
-        .section-title {
-          font-size: 2rem;
-          color: #1D3D52;
-          margin-bottom: 30px;
-          position: relative;
-          padding-bottom: 10px;
-        }
-        
-        .section-title::after {
-          content: '';
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          width: 60px;
-          height: 3px;
-          background-color: #0095A4;
-        }
-        
-        .light-text {
-          color: white;
-        }
-        
-        .light-text::after {
-          background-color: white;
-        }
-        
-        /* Valores */
-        .values-section {
-          padding: 40px 0 60px;
-        }
-        
-        .values-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: 30px;
-        }
-        
-        .value-card {
-          background: white;
-          padding: 30px;
-          border-radius: 8px;
-          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-          transition: transform 0.3s ease;
-        }
-        
-        .value-card:hover {
-          transform: translateY(-5px);
-        }
-        
-        .value-card h3 {
-          color: #1D3D52;
-          margin: 15px 0;
-          font-size: 1.3rem;
-        }
-        
-        .value-icon {
-          font-size: 2rem;
-          color: #0095A4;
-        }
-        
-        /* Diferenciais */
-        .differentials-section {
-          padding: 60px 0;
-        }
-        
-        .differentials-list {
-          list-style: none;
-          max-width: 800px;
-          margin: 0 auto;
-        }
-        
-        .differentials-list li {
-          margin-bottom: 15px;
-          font-size: 1.1rem;
-          display: flex;
-          align-items: center;
-        }
-        
-        .differentials-list i {
-          color: #0095A4;
-          margin-right: 15px;
-          font-size: 1.3rem;
-        }
-        
-        /* Contato */
-        .contact-banner {
-          position: relative;
-          width: 100%;
-          height: 400px;
-        }
-                
-        .contact-overlay {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background-color: rgba(0, 0, 0, 0.6);
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          text-align: center;
-        }
-        
-        .contact-content {
-          max-width: 600px;
-          padding: 20px;
-        }
-        
-        .contact-content h2 {
-          color: white;
-          font-size: 2rem;
-          margin-bottom: 20px;
-        }
-        
-        .contact-content p {
-          color: #eee;
-          font-size: 1.1rem;
-          margin-bottom: 30px;
-          line-height: 1.6;
-        }
-        
-        .cta-button {
-          padding: 12px 30px;
-          background-color: #0095A4;
-          color: white;
-          border: none;
-          border-radius: 30px;
-          font-size: 1rem;
-          font-weight: bold;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          text-decoration: none;
-        }
-        
-        .cta-button:hover {
-          background-color: #007a87;
-          transform: translateY(-3px);
-          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        /* Texto */
-        .highlight-text {
-          font-size: 1.1rem;
-          line-height: 1.7;
-          margin-bottom: 20px;
-          color: #333;
-        }
-        
-        p {
-          margin-bottom: 15px;
-          line-height: 1.6;
-        }
-        
-        /* Responsivo */
-        @media (max-width: 768px) {
-          .about-content {
-            flex-direction: column;
-          }
-          
-          .section-title {
-            font-size: 1.7rem;
-          }
-          
-          .contact-banner {
-            height: 300px;
-          }
-        }
-      `}</style>
-    </Pagina>
+      <FaixaContato
+        titulo="Pronto para proteger o seu imóvel?"
+        descricao="Nossa equipe está pronta para indicar e instalar a melhor solução em calhas, rufos e estruturas metálicas para sua residência ou empresa."
+      />
+    </Layout>
   );
-};
-
-export default Sobre;
+}
